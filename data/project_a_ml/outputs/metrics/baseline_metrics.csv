@@ -1,0 +1,2 @@
+model,n_clusters,n_samples,n_features,features,scaler,random_state,n_init,silhouette_score,davies_bouldin_score,calinski_harabasz_score,silhouette_sample_size
+KMeans,4,44991,3,"GR, RHOB, NPHI",StandardScaler,42,10,0.30533649440300104,1.0389072751080315,27035.33602798316,10000

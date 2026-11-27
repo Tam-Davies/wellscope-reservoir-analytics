@@ -1,0 +1,14 @@
+{
+    "model": "KMeans",
+    "n_clusters": 4,
+    "n_samples": 44991,
+    "n_features": 3,
+    "features": "GR, RHOB, NPHI",
+    "scaler": "StandardScaler",
+    "random_state": 42,
+    "n_init": 10,
+    "silhouette_score": 0.30533649440300104,
+    "davies_bouldin_score": 1.0389072751080315,
+    "calinski_harabasz_score": 27035.33602798316,
+    "silhouette_sample_size": 10000
+}
