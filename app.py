@@ -4,16 +4,16 @@ import src.callbacks.overview_callbacks
 
 from src.components.sidebar import create_sidebar
 from src.components.navbar import create_navbar
-from src.pages.overview import create_overview_page
 
+from src.pages.overview import create_overview_page
 from src.pages.project_a import create_project_a_page
 from src.pages.project_b import create_project_b_page
 from src.pages.well_correlation import create_well_correlation_page
 from src.pages.data_explorer import create_data_explorer_page
+from src.pages.ml_research import create_ml_research_page
 
 from src.callbacks.overview_callbacks import update_data_explorer
 from src.callbacks.correlation_callbacks import register_correlation_callbacks
-
 from src.pages.project_a import register_project_a_callbacks
 
 
@@ -75,6 +75,9 @@ def display_page(pathname):
 
     elif pathname == "/data-explorer":
         return create_data_explorer_page()
+
+    elif pathname == "/ml-research":
+        return create_ml_research_page()
 
     return html.Div(
         className="panel",

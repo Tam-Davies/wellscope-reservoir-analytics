@@ -1,3 +1,4 @@
+
 from dash import html
 from dash import dcc
 
@@ -45,6 +46,11 @@ def create_sidebar():
                 dcc.Link(
                     [html.Span("▤", className="nav-icon"), " Data Explorer"],
                     href="/data-explorer",
+                    className="nav-link"
+                ),
+                dcc.Link(
+                    [html.Span("▥", className="nav-icon"), " ML Research"],
+                    href="/ml-research",
                     className="nav-link"
                 ),
             ], className="sidebar-navigation"),
