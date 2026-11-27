@@ -1,3 +1,4 @@
+
 from dash import Dash, html, dcc, Input, Output
 
 import src.callbacks.overview_callbacks
@@ -6,15 +7,22 @@ from src.components.sidebar import create_sidebar
 from src.components.navbar import create_navbar
 
 from src.pages.overview import create_overview_page
-from src.pages.project_a import create_project_a_page
+from src.pages.project_a import (
+    create_project_a_page,
+    register_project_a_callbacks,
+)
 from src.pages.project_b import create_project_b_page
 from src.pages.well_correlation import create_well_correlation_page
 from src.pages.data_explorer import create_data_explorer_page
-from src.pages.ml_research import create_ml_research_page
+
+from src.pages.ml_research import (
+    create_ml_research_page,
+    register_ml_research_callbacks,
+    register_prediction_callbacks,
+)
 
 from src.callbacks.overview_callbacks import update_data_explorer
 from src.callbacks.correlation_callbacks import register_correlation_callbacks
-from src.pages.project_a import register_project_a_callbacks
 
 
 app = Dash(
@@ -23,7 +31,6 @@ app = Dash(
     suppress_callback_exceptions=True
 )
 
-# Expose Flask server for deployment with Gunicorn
 server = app.server
 
 
@@ -46,6 +53,7 @@ app.layout = html.Div([
         className="main-content",
         children=[
             create_navbar(),
+
             html.Div(
                 id="page-content",
                 className="page-content"
@@ -61,7 +69,7 @@ app.layout = html.Div([
 )
 def display_page(pathname):
 
-    if pathname == "/" or pathname == "/overview":
+    if pathname in ["/", "/overview"]:
         return create_overview_page()
 
     elif pathname == "/project-a":
@@ -90,6 +98,8 @@ def display_page(pathname):
 
 register_project_a_callbacks(app)
 register_correlation_callbacks(app)
+register_ml_research_callbacks(app)
+register_prediction_callbacks(app)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,5 @@
 
-from dash import html
-from dash import dcc
+from dash import html, dcc
 
 
 def create_sidebar():
@@ -28,38 +27,50 @@ def create_sidebar():
                     href="/",
                     className="nav-link"
                 ),
+
                 dcc.Link(
                     [html.Span("◉", className="nav-icon"), " Reservoir Characterization"],
                     href="/project-a",
                     className="nav-link"
                 ),
+
                 dcc.Link(
                     [html.Span("⌁", className="nav-icon"), " Log Imputation"],
                     href="/project-b",
                     className="nav-link"
                 ),
+
                 dcc.Link(
                     [html.Span("⇄", className="nav-icon"), " Well Correlation"],
                     href="/correlation",
                     className="nav-link"
                 ),
+
                 dcc.Link(
                     [html.Span("▤", className="nav-icon"), " Data Explorer"],
                     href="/data-explorer",
                     className="nav-link"
                 ),
+
                 dcc.Link(
-                    [html.Span("▥", className="nav-icon"), " ML Research"],
+                    [html.Span("⚗", className="nav-icon"), " ML Research"],
                     href="/ml-research",
                     className="nav-link"
                 ),
+
             ], className="sidebar-navigation"),
 
             html.Div(
                 className="sidebar-footer",
                 children=[
-                    html.Div("INTERACTIVE ANALYTICS", className="footer-label"),
-                    html.Div("WellScope v1.0", className="footer-version")
+                    html.Div(
+                        "INTERACTIVE ANALYTICS",
+                        className="footer-label"
+                    ),
+                    html.Div(
+                        "WellScope v1.0",
+                        className="footer-version"
+                    )
                 ]
             )
         ]

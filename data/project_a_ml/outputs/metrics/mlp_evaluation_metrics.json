@@ -1,0 +1,28 @@
+{
+    "success": true,
+    "experiment": "MLP pseudo-label reproduction",
+    "reference_model": "Four-cluster K-Means",
+    "features": [
+        "GR",
+        "RHOB",
+        "NPHI"
+    ],
+    "total_samples": 44991,
+    "training_samples": 35992,
+    "testing_samples": 8999,
+    "n_classes": 4,
+    "accuracy": 0.9979997777530837,
+    "precision_macro": 0.9980058598569693,
+    "recall_macro": 0.9979043224455131,
+    "f1_macro": 0.9979537080839749,
+    "iterations": 75,
+    "converged": true,
+    "random_state": 42,
+    "hidden_layers": [
+        64,
+        32
+    ],
+    "max_iterations": 300,
+    "warning_messages": [],
+    "interpretation": "Held-out agreement with K-Means reference labels. Not independent geological validation."
+}

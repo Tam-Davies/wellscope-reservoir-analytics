@@ -1,0 +1,24 @@
+{
+    "experiment": "MLP electrofacies surrogate classifier",
+    "target": "K-Means baseline pseudo-labels",
+    "samples": 44991,
+    "wells": 5,
+    "features": [
+        "GR",
+        "RHOB",
+        "NPHI"
+    ],
+    "hidden_layer_sizes": [
+        64,
+        32
+    ],
+    "activation": "relu",
+    "solver": "adam",
+    "max_iter": 300,
+    "cross_validation": "5-fold GroupKFold by well",
+    "accuracy": 0.9975328399013136,
+    "macro_precision": 0.9973946535132496,
+    "macro_recall": 0.997329175004738,
+    "macro_f1": 0.9973616359331328,
+    "geological_validation": false
+}
